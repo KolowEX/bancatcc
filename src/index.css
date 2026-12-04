@@ -1,0 +1,16 @@
+:root { --bs-body-font-family: Inter, system-ui, sans-serif; --bs-body-bg: #fff; --navy: #14284b; --navy-ativo: #1f3d6e; }
+body { background: #f5f6fa; }
+.sidebar { width: 250px; background: var(--navy); flex-shrink: 0; }
+.sidebar .nav-link { color: #c5d0e3; border-radius: 6px; }
+.sidebar .nav-link.active { background: var(--navy-ativo); color: #fff; }
+.topbar { min-height: 67px; }
+.avatar { width: 38px; height: 38px; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.login-lado { background: linear-gradient(135deg, #14284b 0%, #2a5caa 80%); }
+.dropzone { border: 2px dashed #a9b6d6; background: #f8f9fd; cursor: pointer; }
+.dropzone.arrastando { border-color: var(--bs-primary); background: #eaf1ff; }
+.passo { width: 34px; height: 34px; }
+.slot.indisponivel { text-decoration: line-through; }
+@media (max-width: 767.98px) { .sidebar { width: 100%; } }
+@media print { .sidebar, .topbar, .nao-imprimir { display: none !important; } body { background: #fff; } }
+.login-card { max-width: 420px; }
