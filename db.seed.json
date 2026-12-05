@@ -1,0 +1,1058 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Mariana Oliveira",
+      "email": "mariana@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 2,
+      "nome": "Prof. Dr. Carlos Lima",
+      "email": "carlos@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 3,
+      "nome": "Profa. Helena Costa",
+      "email": "helena@univ.edu.br",
+      "senha": "123",
+      "perfil": "COORDENADOR",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 4,
+      "nome": "Profa. Dra. Marta Alves",
+      "email": "marta@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 5,
+      "nome": "Prof. Dr. Rui Prado",
+      "email": "rui@ufg.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 6,
+      "nome": "Profa. Ma. Ana Reis",
+      "email": "anareis@univ.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 7,
+      "nome": "Lívia Martins",
+      "email": "livia@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 8,
+      "nome": "Rafael Gomes",
+      "email": "rafael@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 9,
+      "nome": "Pedro Rocha",
+      "email": "pedro@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 10,
+      "nome": "Bianca Teles",
+      "email": "bianca@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 11,
+      "nome": "João Souza",
+      "email": "joao@univ.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-08-03T09:00:00"
+    }
+  ],
+  "cursos": [
+    {
+      "id": 1,
+      "nome": "Ciência da Computação",
+      "codigo": "CC",
+      "coordenadorId": 3
+    }
+  ],
+  "alunos": [
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "cursoId": 1,
+      "matricula": "202310001"
+    },
+    {
+      "id": 2,
+      "usuarioId": 7,
+      "cursoId": 1,
+      "matricula": "202310002"
+    },
+    {
+      "id": 3,
+      "usuarioId": 8,
+      "cursoId": 1,
+      "matricula": "202310003"
+    },
+    {
+      "id": 4,
+      "usuarioId": 9,
+      "cursoId": 1,
+      "matricula": "202310004"
+    },
+    {
+      "id": 5,
+      "usuarioId": 10,
+      "cursoId": 1,
+      "matricula": "202310005"
+    },
+    {
+      "id": 6,
+      "usuarioId": 11,
+      "cursoId": 1,
+      "matricula": "202310006"
+    }
+  ],
+  "professores": [
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "siape": "1000101",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Inteligência Artificial",
+      "externo": false,
+      "instituicaoOrigem": ""
+    },
+    {
+      "id": 2,
+      "usuarioId": 4,
+      "siape": "1000102",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Engenharia de Software",
+      "externo": false,
+      "instituicaoOrigem": ""
+    },
+    {
+      "id": 3,
+      "usuarioId": 5,
+      "siape": "1000103",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Visão Computacional",
+      "externo": true,
+      "instituicaoOrigem": "UFG"
+    },
+    {
+      "id": 4,
+      "usuarioId": 6,
+      "siape": "1000104",
+      "titulacao": "MESTRE",
+      "areaAtuacao": "Banco de Dados",
+      "externo": false,
+      "instituicaoOrigem": ""
+    }
+  ],
+  "periodos": [
+    {
+      "id": 1,
+      "descricao": "2026-2",
+      "inicioAgendamento": "2026-11-23",
+      "fimAgendamento": "2026-12-18",
+      "prazoEnvioPreBanca": "2026-11-20",
+      "prazoEnvioVersaoFinal": "2026-12-19"
+    }
+  ],
+  "tccs": [
+    {
+      "id": 1,
+      "alunoId": 1,
+      "orientadorId": 1,
+      "coorientadorId": 4,
+      "periodoId": 1,
+      "titulo": "Classificação de imagens de raio-X com redes neurais convolucionais",
+      "resumo": "Resumo do trabalho: Classificação de imagens de raio-X com redes neurais convolucionais.",
+      "palavrasChave": "TCC; computação",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 2,
+      "alunoId": 2,
+      "orientadorId": 2,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Monitoramento da qualidade do ar com IoT",
+      "resumo": "Resumo do trabalho: Monitoramento da qualidade do ar com IoT.",
+      "palavrasChave": "TCC; computação",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 3,
+      "alunoId": 3,
+      "orientadorId": 1,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Recomendação de disciplinas optativas",
+      "resumo": "Resumo do trabalho: Recomendação de disciplinas optativas.",
+      "palavrasChave": "TCC; computação",
+      "status": "AGENDADO",
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 4,
+      "alunoId": 4,
+      "orientadorId": 2,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "App móvel para controle de estoque",
+      "resumo": "Resumo do trabalho: App móvel para controle de estoque.",
+      "palavrasChave": "TCC; computação",
+      "status": "APROVADO",
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 5,
+      "alunoId": 5,
+      "orientadorId": 4,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Detecção de fraudes com grafos",
+      "resumo": "Resumo do trabalho: Detecção de fraudes com grafos.",
+      "palavrasChave": "TCC; computação",
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-08-03T09:00:00"
+    },
+    {
+      "id": 6,
+      "alunoId": 6,
+      "orientadorId": 1,
+      "coorientadorId": null,
+      "periodoId": 1,
+      "titulo": "Chatbot para a secretaria acadêmica",
+      "resumo": "Resumo do trabalho: Chatbot para a secretaria acadêmica.",
+      "palavrasChave": "TCC; computação",
+      "status": "EM_ANDAMENTO",
+      "criadoEm": "2026-08-03T09:00:00"
+    }
+  ],
+  "arquivos": [
+    {
+      "id": 1,
+      "tccId": 1,
+      "enviadoPor": 1,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_mariana_v1.pdf",
+      "caminhoStorage": "tccs/1/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 4299161,
+      "hashSha256": "0306ffbc0302a1187cb7db8baa2ee702cbdc06a2d720a9859b1c03187f6f3630",
+      "enviadoEm": "2026-11-10T21:05:00",
+      "status": "REJEITADO"
+    },
+    {
+      "id": 2,
+      "tccId": 1,
+      "enviadoPor": 1,
+      "tipo": "PRE_BANCA",
+      "versao": 2,
+      "nomeOriginal": "tcc_mariana_v2.pdf",
+      "caminhoStorage": "tccs/1/v2.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 5033164,
+      "hashSha256": "2d2d06c49107ab615f66d948151e0db165d86a79d4530a71603aa711d898e5a0",
+      "enviadoEm": "2026-11-18T10:32:00",
+      "status": "APROVADO_ORIENTADOR"
+    },
+    {
+      "id": 3,
+      "tccId": 2,
+      "enviadoPor": 7,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_livia_v1.pdf",
+      "caminhoStorage": "tccs/2/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 3355443,
+      "hashSha256": "4250f1048e6b560d07f12ff5f6a2465a3547312481579391c0145b6b78cb7104",
+      "enviadoEm": "2026-11-17T15:00:00",
+      "status": "APROVADO_ORIENTADOR"
+    },
+    {
+      "id": 4,
+      "tccId": 3,
+      "enviadoPor": 8,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_rafael_v1.pdf",
+      "caminhoStorage": "tccs/3/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 3355443,
+      "hashSha256": "8df344ec582e62ed65f1afc31f45f3aadc90bae0e1673b2515efdebf834fa61f",
+      "enviadoEm": "2026-11-17T15:00:00",
+      "status": "APROVADO_ORIENTADOR"
+    },
+    {
+      "id": 5,
+      "tccId": 4,
+      "enviadoPor": 9,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_pedro_v1.pdf",
+      "caminhoStorage": "tccs/4/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 3355443,
+      "hashSha256": "2d7d13d5cef324669162aab344c13a5e885a08e689c56e8cc03de728eb76837a",
+      "enviadoEm": "2026-11-17T15:00:00",
+      "status": "APROVADO_ORIENTADOR"
+    },
+    {
+      "id": 6,
+      "tccId": 5,
+      "enviadoPor": 10,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_bianca_v1.pdf",
+      "caminhoStorage": "tccs/5/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 3355443,
+      "hashSha256": "222846236e98464f66180bdef5b9253e0ba5e956630d4179a595f597eff3e25b",
+      "enviadoEm": "2026-11-17T15:00:00",
+      "status": "APROVADO_ORIENTADOR"
+    },
+    {
+      "id": 7,
+      "tccId": 6,
+      "enviadoPor": 11,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "tcc_joao_v1.pdf",
+      "caminhoStorage": "tccs/6/v1.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 2516582,
+      "hashSha256": "f8c189b36735d51f3b8d9a1ae0c8df5a1df9b7e2530de5de5918298fda06d8f2",
+      "enviadoEm": "2026-12-01T19:20:00",
+      "status": "PENDENTE"
+    }
+  ],
+  "salas": [
+    {
+      "id": 1,
+      "nome": "Sala 204",
+      "bloco": "C",
+      "capacidade": 30,
+      "possuiProjetor": true
+    },
+    {
+      "id": 2,
+      "nome": "Sala 110",
+      "bloco": "B",
+      "capacidade": 20,
+      "possuiProjetor": true
+    },
+    {
+      "id": 3,
+      "nome": "Sala 001",
+      "bloco": "A",
+      "capacidade": 40,
+      "possuiProjetor": false
+    }
+  ],
+  "disponibilidades": [
+    {
+      "id": 1,
+      "professorId": 1,
+      "inicio": "2026-12-04T08:00:00",
+      "fim": "2026-12-04T12:00:00"
+    },
+    {
+      "id": 2,
+      "professorId": 1,
+      "inicio": "2026-12-04T14:00:00",
+      "fim": "2026-12-04T17:00:00"
+    },
+    {
+      "id": 3,
+      "professorId": 2,
+      "inicio": "2026-12-04T14:00:00",
+      "fim": "2026-12-04T17:00:00"
+    },
+    {
+      "id": 4,
+      "professorId": 3,
+      "inicio": "2026-12-04T08:00:00",
+      "fim": "2026-12-04T12:00:00"
+    },
+    {
+      "id": 5,
+      "professorId": 3,
+      "inicio": "2026-12-04T14:00:00",
+      "fim": "2026-12-04T17:00:00"
+    },
+    {
+      "id": 6,
+      "professorId": 4,
+      "inicio": "2026-12-04T08:00:00",
+      "fim": "2026-12-04T12:00:00"
+    },
+    {
+      "id": 7,
+      "professorId": 4,
+      "inicio": "2026-12-04T14:00:00",
+      "fim": "2026-12-04T17:00:00"
+    },
+    {
+      "id": 8,
+      "professorId": 1,
+      "inicio": "2026-12-07T08:00:00",
+      "fim": "2026-12-07T12:00:00"
+    },
+    {
+      "id": 9,
+      "professorId": 1,
+      "inicio": "2026-12-07T14:00:00",
+      "fim": "2026-12-07T17:00:00"
+    },
+    {
+      "id": 10,
+      "professorId": 2,
+      "inicio": "2026-12-07T08:00:00",
+      "fim": "2026-12-07T12:00:00"
+    },
+    {
+      "id": 11,
+      "professorId": 2,
+      "inicio": "2026-12-07T14:00:00",
+      "fim": "2026-12-07T17:00:00"
+    },
+    {
+      "id": 12,
+      "professorId": 3,
+      "inicio": "2026-12-07T08:00:00",
+      "fim": "2026-12-07T12:00:00"
+    },
+    {
+      "id": 13,
+      "professorId": 3,
+      "inicio": "2026-12-07T14:00:00",
+      "fim": "2026-12-07T17:00:00"
+    },
+    {
+      "id": 14,
+      "professorId": 4,
+      "inicio": "2026-12-07T08:00:00",
+      "fim": "2026-12-07T12:00:00"
+    },
+    {
+      "id": 15,
+      "professorId": 4,
+      "inicio": "2026-12-07T14:00:00",
+      "fim": "2026-12-07T17:00:00"
+    },
+    {
+      "id": 16,
+      "professorId": 1,
+      "inicio": "2026-12-08T08:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 17,
+      "professorId": 1,
+      "inicio": "2026-12-08T14:00:00",
+      "fim": "2026-12-08T17:00:00"
+    },
+    {
+      "id": 18,
+      "professorId": 2,
+      "inicio": "2026-12-08T08:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 19,
+      "professorId": 2,
+      "inicio": "2026-12-08T14:00:00",
+      "fim": "2026-12-08T17:00:00"
+    },
+    {
+      "id": 20,
+      "professorId": 3,
+      "inicio": "2026-12-08T08:00:00",
+      "fim": "2026-12-08T12:00:00"
+    },
+    {
+      "id": 21,
+      "professorId": 3,
+      "inicio": "2026-12-08T14:00:00",
+      "fim": "2026-12-08T17:00:00"
+    },
+    {
+      "id": 22,
+      "professorId": 4,
+      "inicio": "2026-12-08T14:00:00",
+      "fim": "2026-12-08T17:00:00"
+    },
+    {
+      "id": 23,
+      "professorId": 1,
+      "inicio": "2026-12-09T08:00:00",
+      "fim": "2026-12-09T12:00:00"
+    },
+    {
+      "id": 24,
+      "professorId": 1,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T17:00:00"
+    },
+    {
+      "id": 25,
+      "professorId": 2,
+      "inicio": "2026-12-09T08:00:00",
+      "fim": "2026-12-09T12:00:00"
+    },
+    {
+      "id": 26,
+      "professorId": 2,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T17:00:00"
+    },
+    {
+      "id": 27,
+      "professorId": 3,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T17:00:00"
+    },
+    {
+      "id": 28,
+      "professorId": 4,
+      "inicio": "2026-12-09T08:00:00",
+      "fim": "2026-12-09T12:00:00"
+    },
+    {
+      "id": 29,
+      "professorId": 4,
+      "inicio": "2026-12-09T14:00:00",
+      "fim": "2026-12-09T17:00:00"
+    },
+    {
+      "id": 30,
+      "professorId": 1,
+      "inicio": "2026-12-10T08:00:00",
+      "fim": "2026-12-10T12:00:00"
+    },
+    {
+      "id": 31,
+      "professorId": 1,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 32,
+      "professorId": 2,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 33,
+      "professorId": 3,
+      "inicio": "2026-12-10T08:00:00",
+      "fim": "2026-12-10T12:00:00"
+    },
+    {
+      "id": 34,
+      "professorId": 3,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 35,
+      "professorId": 4,
+      "inicio": "2026-12-10T08:00:00",
+      "fim": "2026-12-10T12:00:00"
+    },
+    {
+      "id": 36,
+      "professorId": 4,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 37,
+      "professorId": 1,
+      "inicio": "2026-12-11T14:00:00",
+      "fim": "2026-12-11T17:00:00"
+    },
+    {
+      "id": 38,
+      "professorId": 2,
+      "inicio": "2026-12-11T08:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 39,
+      "professorId": 2,
+      "inicio": "2026-12-11T14:00:00",
+      "fim": "2026-12-11T17:00:00"
+    },
+    {
+      "id": 40,
+      "professorId": 3,
+      "inicio": "2026-12-11T08:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 41,
+      "professorId": 3,
+      "inicio": "2026-12-11T14:00:00",
+      "fim": "2026-12-11T17:00:00"
+    },
+    {
+      "id": 42,
+      "professorId": 4,
+      "inicio": "2026-12-11T08:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 43,
+      "professorId": 4,
+      "inicio": "2026-12-11T14:00:00",
+      "fim": "2026-12-11T17:00:00"
+    },
+    {
+      "id": 44,
+      "professorId": 1,
+      "inicio": "2026-12-14T08:00:00",
+      "fim": "2026-12-14T12:00:00"
+    },
+    {
+      "id": 45,
+      "professorId": 1,
+      "inicio": "2026-12-14T14:00:00",
+      "fim": "2026-12-14T17:00:00"
+    },
+    {
+      "id": 46,
+      "professorId": 2,
+      "inicio": "2026-12-14T08:00:00",
+      "fim": "2026-12-14T12:00:00"
+    },
+    {
+      "id": 47,
+      "professorId": 2,
+      "inicio": "2026-12-14T14:00:00",
+      "fim": "2026-12-14T17:00:00"
+    },
+    {
+      "id": 48,
+      "professorId": 3,
+      "inicio": "2026-12-14T08:00:00",
+      "fim": "2026-12-14T12:00:00"
+    },
+    {
+      "id": 49,
+      "professorId": 3,
+      "inicio": "2026-12-14T14:00:00",
+      "fim": "2026-12-14T17:00:00"
+    },
+    {
+      "id": 50,
+      "professorId": 4,
+      "inicio": "2026-12-14T14:00:00",
+      "fim": "2026-12-14T17:00:00"
+    },
+    {
+      "id": 51,
+      "professorId": 1,
+      "inicio": "2026-12-15T08:00:00",
+      "fim": "2026-12-15T12:00:00"
+    },
+    {
+      "id": 52,
+      "professorId": 1,
+      "inicio": "2026-12-15T14:00:00",
+      "fim": "2026-12-15T17:00:00"
+    },
+    {
+      "id": 53,
+      "professorId": 2,
+      "inicio": "2026-12-15T08:00:00",
+      "fim": "2026-12-15T12:00:00"
+    },
+    {
+      "id": 54,
+      "professorId": 2,
+      "inicio": "2026-12-15T14:00:00",
+      "fim": "2026-12-15T17:00:00"
+    },
+    {
+      "id": 55,
+      "professorId": 3,
+      "inicio": "2026-12-15T14:00:00",
+      "fim": "2026-12-15T17:00:00"
+    },
+    {
+      "id": 56,
+      "professorId": 4,
+      "inicio": "2026-12-15T08:00:00",
+      "fim": "2026-12-15T12:00:00"
+    },
+    {
+      "id": 57,
+      "professorId": 4,
+      "inicio": "2026-12-15T14:00:00",
+      "fim": "2026-12-15T17:00:00"
+    },
+    {
+      "id": 58,
+      "professorId": 1,
+      "inicio": "2026-12-16T08:00:00",
+      "fim": "2026-12-16T12:00:00"
+    },
+    {
+      "id": 59,
+      "professorId": 1,
+      "inicio": "2026-12-16T14:00:00",
+      "fim": "2026-12-16T17:00:00"
+    },
+    {
+      "id": 60,
+      "professorId": 2,
+      "inicio": "2026-12-16T14:00:00",
+      "fim": "2026-12-16T17:00:00"
+    },
+    {
+      "id": 61,
+      "professorId": 3,
+      "inicio": "2026-12-16T08:00:00",
+      "fim": "2026-12-16T12:00:00"
+    },
+    {
+      "id": 62,
+      "professorId": 3,
+      "inicio": "2026-12-16T14:00:00",
+      "fim": "2026-12-16T17:00:00"
+    },
+    {
+      "id": 63,
+      "professorId": 4,
+      "inicio": "2026-12-16T08:00:00",
+      "fim": "2026-12-16T12:00:00"
+    },
+    {
+      "id": 64,
+      "professorId": 4,
+      "inicio": "2026-12-16T14:00:00",
+      "fim": "2026-12-16T17:00:00"
+    },
+    {
+      "id": 65,
+      "professorId": 1,
+      "inicio": "2026-12-17T14:00:00",
+      "fim": "2026-12-17T17:00:00"
+    },
+    {
+      "id": 66,
+      "professorId": 2,
+      "inicio": "2026-12-17T08:00:00",
+      "fim": "2026-12-17T12:00:00"
+    },
+    {
+      "id": 67,
+      "professorId": 2,
+      "inicio": "2026-12-17T14:00:00",
+      "fim": "2026-12-17T17:00:00"
+    },
+    {
+      "id": 68,
+      "professorId": 3,
+      "inicio": "2026-12-17T08:00:00",
+      "fim": "2026-12-17T12:00:00"
+    },
+    {
+      "id": 69,
+      "professorId": 3,
+      "inicio": "2026-12-17T14:00:00",
+      "fim": "2026-12-17T17:00:00"
+    },
+    {
+      "id": 70,
+      "professorId": 4,
+      "inicio": "2026-12-17T08:00:00",
+      "fim": "2026-12-17T12:00:00"
+    },
+    {
+      "id": 71,
+      "professorId": 4,
+      "inicio": "2026-12-17T14:00:00",
+      "fim": "2026-12-17T17:00:00"
+    },
+    {
+      "id": 72,
+      "professorId": 1,
+      "inicio": "2026-12-18T08:00:00",
+      "fim": "2026-12-18T12:00:00"
+    },
+    {
+      "id": 73,
+      "professorId": 1,
+      "inicio": "2026-12-18T14:00:00",
+      "fim": "2026-12-18T17:00:00"
+    },
+    {
+      "id": 74,
+      "professorId": 2,
+      "inicio": "2026-12-18T08:00:00",
+      "fim": "2026-12-18T12:00:00"
+    },
+    {
+      "id": 75,
+      "professorId": 2,
+      "inicio": "2026-12-18T14:00:00",
+      "fim": "2026-12-18T17:00:00"
+    },
+    {
+      "id": 76,
+      "professorId": 3,
+      "inicio": "2026-12-18T08:00:00",
+      "fim": "2026-12-18T12:00:00"
+    },
+    {
+      "id": 77,
+      "professorId": 3,
+      "inicio": "2026-12-18T14:00:00",
+      "fim": "2026-12-18T17:00:00"
+    },
+    {
+      "id": 78,
+      "professorId": 4,
+      "inicio": "2026-12-18T08:00:00",
+      "fim": "2026-12-18T12:00:00"
+    },
+    {
+      "id": 79,
+      "professorId": 4,
+      "inicio": "2026-12-18T14:00:00",
+      "fim": "2026-12-18T17:00:00"
+    }
+  ],
+  "bancas": [
+    {
+      "id": 1,
+      "tccId": 3,
+      "salaId": 1,
+      "arquivoAvaliadoId": 4,
+      "dataHoraInicio": "2026-12-04T08:00:00",
+      "duracaoMinutos": 90,
+      "modalidade": "HIBRIDA",
+      "status": "CONFIRMADA",
+      "criadoEm": "2026-11-23T08:00:00",
+      "linkRemoto": "https://meet.example.com/banca-rafael"
+    },
+    {
+      "id": 2,
+      "tccId": 2,
+      "salaId": 1,
+      "arquivoAvaliadoId": 3,
+      "dataHoraInicio": "2026-12-04T09:00:00",
+      "duracaoMinutos": 90,
+      "modalidade": "PRESENCIAL",
+      "status": "SOLICITADA",
+      "criadoEm": "2026-11-23T08:00:00"
+    },
+    {
+      "id": 3,
+      "tccId": 4,
+      "salaId": 2,
+      "arquivoAvaliadoId": 5,
+      "dataHoraInicio": "2026-11-26T16:00:00",
+      "duracaoMinutos": 90,
+      "modalidade": "PRESENCIAL",
+      "status": "REALIZADA",
+      "criadoEm": "2026-11-23T08:00:00",
+      "notaFinal": 8.5,
+      "resultado": "APROVADO"
+    },
+    {
+      "id": 4,
+      "tccId": 5,
+      "salaId": 1,
+      "arquivoAvaliadoId": 6,
+      "dataHoraInicio": "2026-12-09T14:30:00",
+      "duracaoMinutos": 90,
+      "modalidade": "PRESENCIAL",
+      "status": "CANCELADA",
+      "criadoEm": "2026-11-23T08:00:00"
+    }
+  ],
+  "membrosBanca": [
+    {
+      "id": 1,
+      "bancaId": 1,
+      "professorId": 1,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 2,
+      "bancaId": 1,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 3,
+      "bancaId": 1,
+      "professorId": 3,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 4,
+      "bancaId": 2,
+      "professorId": 2,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 5,
+      "bancaId": 2,
+      "professorId": 3,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 6,
+      "bancaId": 2,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 7,
+      "bancaId": 3,
+      "professorId": 2,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 8,
+      "bancaId": 3,
+      "professorId": 1,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 9,
+      "bancaId": 3,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 10,
+      "bancaId": 4,
+      "professorId": 4,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO"
+    },
+    {
+      "id": 11,
+      "bancaId": 4,
+      "professorId": 1,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE"
+    },
+    {
+      "id": 12,
+      "bancaId": 4,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE"
+    }
+  ],
+  "avaliacoes": [
+    {
+      "id": 1,
+      "membroBancaId": 7,
+      "nota": 8.5,
+      "parecer": "Bom trabalho, com resultados consistentes.",
+      "exigeCorrecoes": false,
+      "registradaEm": "2026-11-26T18:00:00"
+    },
+    {
+      "id": 2,
+      "membroBancaId": 8,
+      "nota": 8.5,
+      "parecer": "Bom trabalho, com resultados consistentes.",
+      "exigeCorrecoes": false,
+      "registradaEm": "2026-11-26T18:00:00"
+    },
+    {
+      "id": 3,
+      "membroBancaId": 9,
+      "nota": 8.5,
+      "parecer": "Bom trabalho, com resultados consistentes.",
+      "exigeCorrecoes": false,
+      "registradaEm": "2026-11-26T18:00:00"
+    }
+  ],
+  "atas": [
+    {
+      "id": 1,
+      "bancaId": 3,
+      "caminhoPdf": "/bancas/3/ata",
+      "geradaEm": "2026-11-26T18:00:00",
+      "assinada": false
+    }
+  ],
+  "notificacoes": [
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Seu orientador aprovou o PDF de pré-banca (v2).",
+      "lida": false,
+      "enviadaEm": "2026-11-19T14:10:00"
+    },
+    {
+      "id": 2,
+      "usuarioId": 1,
+      "tipo": "LEMBRETE",
+      "mensagem": "A janela de agendamento de bancas abre em 23/11.",
+      "lida": false,
+      "enviadaEm": "2026-11-18T09:00:00"
+    }
+  ]
+}

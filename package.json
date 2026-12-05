@@ -5,7 +5,8 @@
     "dev": "vite",
     "api": "json-server --watch db.json --port 3001",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preapi": "node scripts/garantir-db.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
