@@ -14,6 +14,8 @@ Requer Node.js 20.19+ ou 22.12+.
 
 `npm run build` verifica os tipos e gera a versão de produção.
 
+Se o `db.json` for apagado, `npm run api` o recria a partir de `db.seed.json`.
+
 ## Usuários de teste (senha: 123)
 
 | Perfil | E-mail | Para demonstrar |
@@ -43,7 +45,7 @@ A banca do Rafael é encerrada quando Carlos, Marta e Rui registram a avaliaçã
 - RF12 Agenda com filtro, confirmar, reagendar e cancelar
 - RF13 Registro de avaliação
 - RF14 Cálculo da nota final e do resultado
-- RF15 Disponibilidade dos professores (bônus)
+- RF15 Disponibilidade dos professores (bônus; horários indisponíveis aparecem riscados e bloqueados, como no protótipo)
 - RF16 Ata imprimível (bônus)
 - RF17 Notificações (bônus)
 - RF18 Painel inicial (bônus)
@@ -54,6 +56,12 @@ A banca do Rafael é encerrada quando Carlos, Marta e Rui registram a avaliaçã
 `services/` acesso à API (`fluxoService.ts` concentra as mudanças de status) · `hooks/` carregamento e gravação.
 
 ## Decisões e limitações
+
+- O orientador vem como presidente por padrão, mas o aluno pode escolher outro professor.
+- A banca só é confirmada com todos os titulares aceitos. Se um titular recusa, o suplente assume o papel;
+  sem suplente, o coordenador cancela a banca.
+- A nota é a soma de quatro critérios do protótipo: texto (3), metodologia (4), apresentação (2) e arguição (1).
+- A banca da Lívia conflita de propósito com a do Rafael, para demonstrar o RF11.
 
 - `Avaliacao.exigeCorrecoes` não está no MER; foi incluído para o RF14.
 - Campos em camelCase e senha em texto puro (autenticação simulada, permitida pelo enunciado).
