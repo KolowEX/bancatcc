@@ -4,6 +4,7 @@ import Alert from '../components/Alert';
 import Badge from '../components/Badge';
 import Card from '../components/Card';
 import Carregando from '../components/Carregando';
+import Indicador from '../components/Indicador';
 import PageHeader from '../components/PageHeader';
 import { useCarregar } from '../hooks/useCarregar';
 import { carregarBase } from '../services/dadosService';
@@ -111,6 +112,13 @@ export default function PainelAluno() {
                 </div>
               </div>
             )}
+
+            <div className="row g-3 mb-3">
+              {(['SOLICITADA', 'CONFIRMADA', 'REALIZADA'] as const).map((s) => (
+                <Indicador key={s} rotulo={`Bancas ${s.toLowerCase()}s`}
+                  valor={base.bancas.filter((b) => b.tccId === tcc?.id && b.status === s).length} />
+              ))}
+            </div>
 
             <Card title="Notificações recentes">
               {avisos.length === 0 && <p className="text-secondary mb-0">Nenhuma notificação.</p>}

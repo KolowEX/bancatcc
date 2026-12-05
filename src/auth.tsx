@@ -14,7 +14,11 @@ const CHAVE = 'bancatcc.usuario';
 
 function lerSessao(): Usuario | null {
   const salvo = localStorage.getItem(CHAVE) ?? sessionStorage.getItem(CHAVE);
-  return salvo ? (JSON.parse(salvo) as Usuario) : null;
+  try {
+    return salvo ? (JSON.parse(salvo) as Usuario) : null;
+  } catch {
+    return null; // sessão corrompida: pede o login novamente
+  }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {

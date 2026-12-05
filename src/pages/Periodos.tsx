@@ -40,7 +40,11 @@ export default function Periodos() {
           ]}
           paraValores={(p) => Object.fromEntries(campos.map((c) => [c.name, p?.[c.name as keyof NovoPeriodo] ?? '']))}
           onSalvar={(v, periodo) => executar(async () => {
-            const novo = v as unknown as NovoPeriodo;
+            const novo: NovoPeriodo = {
+              descricao: String(v.descricao).trim(),
+              inicioAgendamento: String(v.inicioAgendamento), fimAgendamento: String(v.fimAgendamento),
+              prazoEnvioPreBanca: String(v.prazoEnvioPreBanca), prazoEnvioVersaoFinal: String(v.prazoEnvioVersaoFinal),
+            };
             await (periodo ? periodoService.atualizar(periodo.id, novo) : periodoService.criar(novo));
             await recarregar();
           }, 'Período salvo.')}

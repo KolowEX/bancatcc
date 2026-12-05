@@ -1,9 +1,11 @@
 import { useAuth } from '../auth';
+import Alert from '../components/Alert';
 import Badge from '../components/Badge';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import Carregando from '../components/Carregando';
 import PageHeader from '../components/PageHeader';
+import { useAcao } from '../hooks/useAcao';
 import { useCarregar } from '../hooks/useCarregar';
 import { notificacaoService } from '../services/notificacaoService';
 import { dataHora } from '../models/formatos';
@@ -11,11 +13,14 @@ import { dataHora } from '../models/formatos';
 /** RF17 */
 export default function Notificacoes() {
   const { usuario } = useAuth();
+  const { mensagem, executar } = useAcao();
   const { dados, erro, recarregar } = useCarregar(() => notificacaoService.doUsuario(usuario!.id));
 
   async function marcarLida(id: number) {
-    await notificacaoService.atualizar(id, { lida: true });
-    await recarregar();
+    await executar(async () => {
+      await notificacaoService.atualizar(id, { lida: true });
+      await recarregar();
+    }, 'Notificação marcada como lida.');
   }
 
   return (
@@ -23,6 +28,7 @@ export default function Notificacoes() {
       {(avisos) => (
         <>
           <PageHeader title="Notificações" subtitle={`${avisos.filter((n) => !n.lida).length} não lida(s)`} />
+          {mensagem?.tipo === 'danger' && <Alert variant="danger">{mensagem.texto}</Alert>}
           <Card>
             {avisos.length === 0 && <p className="text-secondary mb-0">Nenhuma notificação.</p>}
             <ul className="list-group list-group-flush">

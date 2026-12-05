@@ -6,7 +6,6 @@ export function useCarregar<T>(buscar: () => Promise<T>) {
   const [erro, setErro] = useState('');
 
   // `buscar` muda a cada render; a tela só recarrega quando chamamos recarregar().
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const recarregar = useCallback(async () => {
     try {
       setDados(await buscar());
