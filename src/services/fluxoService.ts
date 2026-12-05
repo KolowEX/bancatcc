@@ -8,7 +8,7 @@ import { carregarBase } from './dadosService';
 import { calcularNotaFinal, calcularResultado, conflitoDeSala } from '../models/Banca';
 import type { Banca, BancaComMembros, NovaBanca } from '../models/Banca';
 import { ehTitular } from '../models/MembroBanca';
-import type { NovoMembro } from '../models/MembroBanca';
+import type { MembroBanca, NovoMembro } from '../models/MembroBanca';
 import type { NovaAvaliacao } from '../models/Avaliacao';
 import type { ArquivoTcc } from '../models/ArquivoTcc';
 import { agoraIso, dataHora, nota } from '../models/formatos';
@@ -70,10 +70,32 @@ export async function solicitarBanca(dados: NovaBanca, membros: NovoMembro[]) {
   }
 }
 
+function exigirEmAberto(banca: Banca) {
+  if (banca.status === 'REALIZADA' || banca.status === 'CANCELADA') {
+    throw new Error(`A banca já está ${banca.status} e não pode ser alterada.`);
+  }
+}
+
+/** Quando um titular recusa, o suplente assume o papel dele. */
+export async function responderConvite(banca: BancaComMembros, membro: MembroBanca, aceitar: boolean) {
+  if (banca.status !== 'SOLICITADA' && banca.status !== 'REAGENDADA') {
+    throw new Error('O convite só pode ser respondido antes da confirmação.');
+  }
+  await membroService.atualizar(membro.id, { statusConvite: aceitar ? 'ACEITO' : 'RECUSADO', respondidoEm: agoraIso() });
+  const suplente = banca.membrosBanca.find((m) => m.papel === 'SUPLENTE' && m.statusConvite !== 'RECUSADO');
+  if (!aceitar && ehTitular(membro) && suplente) {
+    await membroService.atualizar(suplente.id, { papel: membro.papel });
+    await membroService.atualizar(membro.id, { papel: 'SUPLENTE' });
+  }
+}
+
 /** RF12 */
 export async function confirmarBanca(banca: BancaComMembros) {
-  if (banca.membrosBanca.some((m) => ehTitular(m) && m.statusConvite === 'RECUSADO')) {
-    throw new Error('Um membro titular recusou o convite. Cancele a banca para uma nova solicitação.');
+  if (banca.status !== 'SOLICITADA' && banca.status !== 'REAGENDADA') {
+    throw new Error('Só é possível confirmar uma banca solicitada ou reagendada.');
+  }
+  if (banca.membrosBanca.some((m) => ehTitular(m) && m.statusConvite !== 'ACEITO')) {
+    throw new Error('Todos os membros titulares precisam aceitar o convite antes da confirmação.');
   }
   await exigirSalaLivre(banca, banca.id);
   await bancaService.atualizar(banca.id, { status: 'CONFIRMADA' });
@@ -81,7 +103,8 @@ export async function confirmarBanca(banca: BancaComMembros) {
   await avisarParticipantes(banca, `Banca confirmada para ${dataHora(banca.dataHoraInicio)}.`, 'AGENDAMENTO');
 }
 
-export async function reagendarBanca(banca: BancaComMembros, dataHoraInicio: string, salaId: number | null) {
+export async function reagendarBanca(banca: BancaComMembros, dataHoraInicio: string, salaId?: number) {
+  exigirEmAberto(banca);
   await exigirSalaLivre({ ...banca, dataHoraInicio, salaId }, banca.id);
   await bancaService.atualizar(banca.id, { status: 'REAGENDADA', dataHoraInicio, salaId });
   await tccService.atualizar(banca.tccId, { status: 'APTO_BANCA' });
@@ -89,6 +112,7 @@ export async function reagendarBanca(banca: BancaComMembros, dataHoraInicio: str
 }
 
 export async function cancelarBanca(banca: BancaComMembros) {
+  exigirEmAberto(banca);
   await bancaService.atualizar(banca.id, { status: 'CANCELADA' });
   await tccService.atualizar(banca.tccId, { status: 'APTO_BANCA' });
   await avisarParticipantes(banca, `A banca de ${dataHora(banca.dataHoraInicio)} foi cancelada.`, 'AGENDAMENTO');

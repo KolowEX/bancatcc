@@ -43,6 +43,7 @@ const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const diaDaSemana = (iso: string) => DIAS_SEMANA[new Date(`${iso.slice(0, 10)}T12:00:00`).getDay()];
 
 function Formulario({ base, tcc, arquivo, periodo, disponibilidades, onSalvo }: Props) {
+  const [presidente, setPresidente] = useState(String(tcc.orientadorId));
   const [avaliador1, setAvaliador1] = useState('');
   const [avaliador2, setAvaliador2] = useState('');
   const [suplente, setSuplente] = useState('');
@@ -55,7 +56,7 @@ function Formulario({ base, tcc, arquivo, periodo, disponibilidades, onSalvo }: 
   const [validar, setValidar] = useState(false);
   const { mensagem, enviando, executar } = useAcao();
 
-  const titulares = [tcc.orientadorId, Number(avaliador1), Number(avaliador2)].filter(Boolean);
+  const titulares = [Number(presidente), Number(avaliador1), Number(avaliador2)].filter(Boolean);
   const dias = diasDaJanela(periodo.inicioAgendamento, periodo.fimAgendamento);
   const visiveis = dias.slice(pagina * 4, pagina * 4 + 4);
   const livre = (quando: string) =>
@@ -72,23 +73,26 @@ function Formulario({ base, tcc, arquivo, periodo, disponibilidades, onSalvo }: 
   const linkValido = /^https?:\/\/\S+$/.test(link);
 
   const opcoes = (atual: string) => base.professores
-    .filter((p) => p.id !== tcc.orientadorId && (String(p.id) === atual || ![avaliador1, avaliador2, suplente].includes(String(p.id))))
-    .map((p) => ({ value: p.id, label: `${base.nomeProfessor(p.id)}${p.externo ? ` (externo – ${p.instituicaoOrigem})` : ''}` }));
+    .filter((p) => String(p.id) === atual || ![presidente, avaliador1, avaliador2, suplente].includes(String(p.id)))
+    .map((p) => ({ value: p.id, label: `${base.nomeProfessor(p.id)}${p.id === tcc.orientadorId ? ' (orientador)' : ''}${p.externo ? ` (externo – ${p.instituicaoOrigem})` : ''}` }));
 
   const fim = escolhido ? new Date(new Date(escolhido).getTime() + duracao * 60_000) : null;
 
   async function enviar() {
     setValidar(true);
-    if (!avaliador1 || !avaliador2 || !escolhido || (precisaSala && (!sala || conflito)) || (precisaLink && !linkValido)) return;
+    if (!presidente || !avaliador1 || !avaliador2 || !escolhido || (precisaSala && (!sala || conflito)) || (precisaLink && !linkValido)) return;
     await executar(async () => {
       await solicitarBanca(
         {
-          tccId: tcc.id, arquivoAvaliadoId: arquivo.id, salaId: precisaSala ? Number(salaId) : null,
+          tccId: tcc.id, arquivoAvaliadoId: arquivo.id, salaId: precisaSala ? Number(salaId) : undefined,
           dataHoraInicio: escolhido, duracaoMinutos: duracao, modalidade,
           linkRemoto: precisaLink ? link : undefined, status: 'SOLICITADA', criadoEm: agoraIso(),
         },
         [
-          { professorId: tcc.orientadorId, papel: 'PRESIDENTE', statusConvite: 'ACEITO' },
+          {
+            professorId: Number(presidente), papel: 'PRESIDENTE',
+            statusConvite: Number(presidente) === tcc.orientadorId ? 'ACEITO' : 'PENDENTE',
+          },
           { professorId: Number(avaliador1), papel: 'AVALIADOR', statusConvite: 'PENDENTE' },
           { professorId: Number(avaliador2), papel: 'AVALIADOR', statusConvite: 'PENDENTE' },
           ...(suplente ? [{ professorId: Number(suplente), papel: 'SUPLENTE' as const, statusConvite: 'PENDENTE' as const }] : []),
@@ -109,11 +113,8 @@ function Formulario({ base, tcc, arquivo, periodo, disponibilidades, onSalvo }: 
         {mensagem && <Alert variant={mensagem.tipo}>{mensagem.texto}</Alert>}
         <Card>
           <h2 className="h6 fw-bold">1. Membros da banca</h2>
-          <div className="d-flex gap-3 align-items-center py-2 border-bottom">
-            <span style={{ width: 90 }}><Badge>PRESIDENTE</Badge></span>
-            <span>{base.nomeProfessor(tcc.orientadorId)} (orientador)</span>
-          </div>
-          {[['avaliador1', 'AVALIADOR', avaliador1, setAvaliador1] as const,
+          {[['presidente', 'PRESIDENTE', presidente, setPresidente] as const,
+            ['avaliador1', 'AVALIADOR', avaliador1, setAvaliador1] as const,
             ['avaliador2', 'AVALIADOR', avaliador2, setAvaliador2] as const,
             ['suplente', 'SUPLENTE', suplente, setSuplente] as const].map(([nome, papel, valor, alterar]) => (
             <div key={nome} className="d-flex gap-3 align-items-center py-2 border-bottom">
@@ -124,7 +125,7 @@ function Formulario({ base, tcc, arquivo, periodo, disponibilidades, onSalvo }: 
 
           <h2 className="h6 fw-bold mt-4">2. Horários com todos os membros disponíveis</h2>
           {titulares.length < 3 ? (
-            <p className="text-secondary">Escolha os dois avaliadores para ver os horários livres em comum.</p>
+            <p className="text-secondary">Escolha o presidente e os dois avaliadores para ver os horários livres em comum.</p>
           ) : (
             <>
               <div className="row row-cols-4 g-2 text-center">

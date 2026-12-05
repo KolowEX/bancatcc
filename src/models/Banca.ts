@@ -8,7 +8,7 @@ export type ResultadoBanca = 'APROVADO' | 'APROVADO_COM_RESSALVAS' | 'REPROVADO'
 export interface Banca {
   id: number;
   tccId: number;
-  salaId: number | null; // nulo quando a banca é remota
+  salaId?: number; // ausente quando remota (null quebra o DELETE do JSON Server)
   arquivoAvaliadoId: number;
   dataHoraInicio: string; // ISO 8601, ex.: "2026-11-25T10:00:00"
   duracaoMinutos: number;
@@ -38,11 +38,11 @@ export function sobrepoe(a: Horario, b: Horario): boolean {
 
 /** RF11: banca que ocupa a mesma sala em horário sobreposto. */
 export function conflitoDeSala(
-  nova: Horario & { salaId: number | null },
+  nova: Horario & { salaId?: number },
   bancas: Banca[],
   ignorarId?: number,
 ): Banca | undefined {
-  if (nova.salaId === null) return undefined;
+  if (!nova.salaId) return undefined;
   return bancas.find(
     (b) => b.id !== ignorarId && b.status !== 'CANCELADA' && b.salaId === nova.salaId && sobrepoe(nova, b),
   );
@@ -56,7 +56,9 @@ export function calcularNotaFinal(avaliacoes: Avaliacao[]): number {
 }
 
 export function calcularResultado(avaliacoes: Avaliacao[]): ResultadoBanca {
-  if (calcularNotaFinal(avaliacoes) < 6) return 'REPROVADO';
+  const media = avaliacoes.reduce((soma, a) => soma + a.nota, 0) / (avaliacoes.length || 1);
+  // 6 casas eliminam o erro de ponto flutuante sem aprovar médias abaixo de 6.
+  if (Number(media.toFixed(6)) < 6) return 'REPROVADO';
   return avaliacoes.some((a) => a.exigeCorrecoes) ? 'APROVADO_COM_RESSALVAS' : 'APROVADO';
 }
 

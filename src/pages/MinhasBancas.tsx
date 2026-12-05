@@ -10,8 +10,10 @@ import Table from '../components/Table';
 import { useAcao } from '../hooks/useAcao';
 import { useCarregar } from '../hooks/useCarregar';
 import { carregarBase } from '../services/dadosService';
-import { membroService } from '../services/bancaService';
-import { agoraIso, dataHora } from '../models/formatos';
+import { responderConvite } from '../services/fluxoService';
+import type { BancaComMembros } from '../models/Banca';
+import type { MembroBanca } from '../models/MembroBanca';
+import { dataHora } from '../models/formatos';
 
 export default function MinhasBancas() {
   const { usuario } = useAuth();
@@ -24,9 +26,9 @@ export default function MinhasBancas() {
     return { base, linhas };
   });
 
-  const responder = (membroId: number, aceitar: boolean) =>
+  const responder = (banca: BancaComMembros, membro: MembroBanca, aceitar: boolean) =>
     void executar(async () => {
-      await membroService.atualizar(membroId, { statusConvite: aceitar ? 'ACEITO' : 'RECUSADO', respondidoEm: agoraIso() });
+      await responderConvite(banca, membro, aceitar);
       await recarregar();
     }, aceitar ? 'Convite aceito.' : 'Convite recusado.');
 
@@ -48,10 +50,10 @@ export default function MinhasBancas() {
               ]}
               renderActions={({ banca, membro }) => (
                 <>
-                  {membro.statusConvite === 'PENDENTE' && banca.status !== 'CANCELADA' && banca.status !== 'REALIZADA' && (
+                  {membro.statusConvite === 'PENDENTE' && (banca.status === 'SOLICITADA' || banca.status === 'REAGENDADA') && (
                     <>
-                      <Button size="sm" variant="success" disabled={enviando} onClick={() => responder(membro.id, true)}>Aceitar</Button>
-                      <Button size="sm" variant="outline-danger" disabled={enviando} onClick={() => responder(membro.id, false)}>Recusar</Button>
+                      <Button size="sm" variant="success" disabled={enviando} onClick={() => responder(banca, membro, true)}>Aceitar</Button>
+                      <Button size="sm" variant="outline-danger" disabled={enviando} onClick={() => responder(banca, membro, false)}>Recusar</Button>
                     </>
                   )}
                   {membro.statusConvite === 'ACEITO' && membro.papel !== 'SUPLENTE' && banca.status !== 'CANCELADA' &&

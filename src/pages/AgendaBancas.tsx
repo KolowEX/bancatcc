@@ -29,14 +29,14 @@ const ABERTAS: StatusBanca[] = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA'];
 interface ReagendarProps {
   base: Base;
   banca: BancaComMembros;
-  onConfirmar: (dataHoraInicio: string, salaId: number | null) => void;
+  onConfirmar: (dataHoraInicio: string, salaId?: number) => void;
   enviando: boolean;
 }
 
 function Reagendar({ base, banca, onConfirmar, enviando }: ReagendarProps) {
   const [quando, setQuando] = useState(banca.dataHoraInicio.slice(0, 16));
   const [salaId, setSalaId] = useState(String(banca.salaId ?? ''));
-  const sala = banca.modalidade === 'REMOTA' ? null : Number(salaId);
+  const sala = banca.modalidade === 'REMOTA' || !salaId ? undefined : Number(salaId);
   const conflito = quando && conflitoDeSala({ ...banca, salaId: sala, dataHoraInicio: `${quando}:00` }, base.bancas, banca.id);
   return (
     <>
@@ -46,7 +46,7 @@ function Reagendar({ base, banca, onConfirmar, enviando }: ReagendarProps) {
         <Select label="Sala" name="sala" value={salaId} onChange={(e) => setSalaId(e.target.value)}
           options={base.salas.map((s) => ({ value: s.id, label: rotuloSala(s) }))} error={conflito ? 'Sala ocupada nesse horário.' : undefined} />
       )}
-      <Button disabled={enviando || !quando || Boolean(conflito)} onClick={() => onConfirmar(`${quando}:00`, sala)}>Reagendar</Button>
+      <Button disabled={enviando || !quando || Boolean(conflito) || (banca.modalidade !== 'REMOTA' && !sala)} onClick={() => onConfirmar(`${quando}:00`, sala)}>Reagendar</Button>
     </>
   );
 }
@@ -55,7 +55,7 @@ function exportarCsv(linhas: string[][]) {
   const celula = (texto: string) => `"${(/^[=+\-@]/.test(texto) ? `'${texto}` : texto).replaceAll('"', '""')}"`;
   const csv = linhas.map((l) => l.map(celula).join(';')).join('\n');
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' }));
+  link.href = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
   link.download = 'agenda-bancas.csv';
   link.click();
   URL.revokeObjectURL(link.href);
