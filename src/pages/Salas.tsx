@@ -34,7 +34,7 @@ export default function Salas() {
           }, 'Sala salva.')}
           onExcluir={(sala) => void executar(async () => {
             // O JSON Server apagaria em cascata as bancas ligadas à sala.
-            if ((await bancaService.listar(`?salaId=${sala.id}`)).length > 0) throw new Error('A sala tem bancas vinculadas e não pode ser excluída.');
+            if ((await bancaService.listar()).some((b) => b.salaId === sala.id)) throw new Error('A sala tem bancas vinculadas e não pode ser excluída.');
             await salaService.excluir(sala.id);
             await recarregar();
           }, 'Sala excluída.')}

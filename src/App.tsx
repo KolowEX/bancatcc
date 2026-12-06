@@ -21,7 +21,8 @@ import Disponibilidade from './pages/Disponibilidade';
 import PainelCoordenador from './pages/PainelCoordenador';
 import Salas from './pages/Salas';
 import Periodos from './pages/Periodos';
-import Professores from './pages/Professores';
+import Usuarios from './pages/Usuarios';
+import Cursos from './pages/Cursos';
 import Notificacoes from './pages/Notificacoes';
 import Ata from './pages/Ata';
 
@@ -45,6 +46,7 @@ const MENUS: Record<PerfilUsuario, ItemMenu[]> = {
   COORDENADOR: [
     inicio,
     { to: '/agenda', rotulo: 'Agenda de bancas', icone: 'calendar3' },
+    { to: '/cursos', rotulo: 'Cursos', icone: 'journal-bookmark' },
     { to: '/salas', rotulo: 'Salas', icone: 'door-closed' },
     { to: '/periodos', rotulo: 'Períodos letivos', icone: 'calendar-range' },
     { to: '/usuarios', rotulo: 'Usuários', icone: 'people' },
@@ -94,9 +96,10 @@ function AreaLogada({ usuario, onSair }: { usuario: Usuario; onSair: () => void 
           <>
             <Route path="/" element={<PainelCoordenador />} />
             <Route path="/agenda" element={<AgendaBancas />} />
+            <Route path="/cursos" element={<Cursos />} />
             <Route path="/salas" element={<Salas />} />
             <Route path="/periodos" element={<Periodos />} />
-            <Route path="/usuarios" element={<Professores />} />
+            <Route path="/usuarios" element={<Usuarios />} />
           </>
         )}
         <Route path="/notificacoes" element={<Notificacoes />} />
