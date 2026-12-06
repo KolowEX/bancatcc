@@ -7,8 +7,13 @@ export const usuarioService = {
   async autenticar(email: string, senha: string): Promise<Usuario | undefined> {
     const filtro = new URLSearchParams({ email, senha });
     const [usuario] = await request<Usuario[]>(`/usuarios?${filtro}`);
-    return usuario?.ativo ? usuario : undefined;
+    return usuario;
   },
 };
+
+const ehPedido = (u: Usuario) => u.pendente === true && u.perfil !== 'COORDENADOR';
+
+// Filtrado aqui porque o JSON Server ignora o filtro quando nenhum registro tem o campo.
+export const pedidosPendentes = async () => (await crud<Usuario>('usuarios').listar()).filter(ehPedido);
 
 export const alunoService = crud<Aluno>('alunos');

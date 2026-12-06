@@ -26,7 +26,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function entrar(email: string, senha: string, lembrar: boolean) {
     const encontrado = await usuarioService.autenticar(email, senha);
-    if (!encontrado) throw new Error('E-mail ou senha inválidos.');
+    if (encontrado?.pendente) throw new Error('Seu cadastro ainda aguarda a aprovação do coordenador.');
+    if (!encontrado?.ativo) throw new Error('E-mail ou senha inválidos.');
     const sessao = { ...encontrado, senha: '' };
     (lembrar ? localStorage : sessionStorage).setItem(CHAVE, JSON.stringify(sessao));
     setUsuario(sessao);

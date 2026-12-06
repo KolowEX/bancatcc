@@ -7,6 +7,7 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import Checkbox from '../components/Checkbox';
 import Input from '../components/Input';
+import Cadastro from './Cadastro';
 import { useAcao } from '../hooks/useAcao';
 
 export default function Login() {
@@ -17,6 +18,7 @@ export default function Login() {
   const [lembrar, setLembrar] = useState(true);
   const [erros, setErros] = useState<{ email?: string; senha?: string }>({});
   const [ajuda, setAjuda] = useState(false);
+  const [cadastrando, setCadastrando] = useState(false);
   const { mensagem, enviando, executar } = useAcao();
 
   async function aoEnviar(e: FormEvent<HTMLFormElement>) {
@@ -47,6 +49,7 @@ export default function Login() {
         </div>
         <div className="col-lg-6 d-flex align-items-center justify-content-center p-4">
           <Card className="w-100 login-card">
+            {cadastrando ? <Cadastro onVoltar={() => setCadastrando(false)} /> : <>
             <h2 className="h3 fw-bold mb-0">Entrar</h2>
             <p className="text-secondary">Use seu e-mail institucional</p>
             {mensagem?.tipo === 'danger' && <Alert variant="danger">{mensagem.texto}</Alert>}
@@ -60,6 +63,8 @@ export default function Login() {
               </div>
               <Button type="submit" size="lg" className="w-100" disabled={enviando}>Entrar</Button>
             </form>
+            <Button variant="outline-primary" className="w-100 mt-2" onClick={() => setCadastrando(true)}>Cadastrar</Button>
+            </>}
           </Card>
         </div>
       </div>
